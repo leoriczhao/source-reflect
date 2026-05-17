@@ -1,0 +1,4 @@
+interface:
+  display_name: "Source Reflect"
+  short_description: "Analyze codebases into specs and designs"
+  default_prompt: "Use $source-reflect to analyze this repository and generate human-readable and LLM-readable specs."
