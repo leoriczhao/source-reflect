@@ -2,6 +2,16 @@
 
 Load this after classifying the repository. Use it to bias analysis toward what matters for the detected language, framework, and project type.
 
+## Selection Rules
+
+Read selectively:
+
+- Always use `Universal Focus`.
+- Add only the matched project-type or language sections.
+- For mixed projects, choose the top 2-3 relevant sections by entrypoint count, deployable units, or user request.
+- If the project type is unclear, inspect manifests and entrypoints first, then return to this file for the closest match.
+- Do not load every section just because the repository is multi-language.
+
 ## Universal Focus
 
 Always capture:

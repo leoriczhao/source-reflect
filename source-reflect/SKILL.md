@@ -28,17 +28,19 @@ Use this skill to inspect a codebase from the files on disk and produce evidence
 2. Inventory the repository.
    - Use fast file discovery first, such as `rg --files`, then inspect the top-level layout.
    - Identify language, framework, package manager, build system, test system, runtime entrypoints, configuration, documentation, and generated/vendor directories to ignore.
-   - Load `references/project-focus.md` after classifying the project so analysis emphasizes the right concerns.
+   - Read only the relevant sections of `references/project-focus.md` after classifying the project. Use the universal section plus the matched language or project-type sections, not the whole file by default.
 
 3. Build the system map.
    - Trace public entrypoints inward: UI routes, API routes, CLI commands, services, workers, libraries, build steps, tests, and deployment surfaces.
    - Record modules, ownership boundaries, data models, external dependencies, state stores, protocols, workflows, and invariants.
+   - For large repositories or repositories with more than 100 source files, cap the first deep pass at the top 15-20 modules, entrypoints, or workflows. Put the rest in coverage notes and a phased follow-up plan.
    - Prefer source-level evidence over README claims when they conflict.
 
 4. Choose documentation granularity.
    - Small project: one concise spec and one design document are usually enough.
    - Medium project: create an overview plus module or flow documents.
    - Large project or monorepo: create an index, coverage map, package/service docs, interface contracts, and a phased plan for uncovered areas.
+   - When scale signals conflict, prefer real architecture boundaries and entrypoint count first, source-file count second, and LOC only as a depth signal.
    - Load `references/output-contracts.md` before writing final docs.
 
 5. Write outputs.
@@ -66,4 +68,4 @@ When the user leaves room to extend the request, consider adding:
 ## Reference Files
 
 - `references/output-contracts.md`: Read when choosing output files, headings, LLM-readable structure, evidence style, and scale-based splitting.
-- `references/project-focus.md`: Read after identifying languages, frameworks, or project type to adjust analysis emphasis.
+- `references/project-focus.md`: Read selectively after identifying languages, frameworks, or project type to adjust analysis emphasis.

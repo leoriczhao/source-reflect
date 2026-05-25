@@ -29,6 +29,14 @@ Common file set:
 
 Use file count, source LOC, number of packages/services, and conceptual boundaries as signals. Do not rely on one metric only.
 
+When signals conflict, choose the split by:
+
+1. Real architecture boundaries, deployable units, and public entrypoints
+2. Source-file count
+3. LOC as a depth signal within each split
+
+If the choice is still ambiguous, split smaller and add an index instead of writing a giant all-in-one document.
+
 Small project:
 
 - Rough guide: fewer than 50 source files, fewer than 10k source LOC, or one main runtime.
@@ -45,8 +53,19 @@ Large project or monorepo:
 
 - Rough guide: more than 300 source files, more than 80k source LOC, multiple packages/services/apps, or mixed languages.
 - Start with an inventory and coverage map.
+- For the first deep pass, cap detailed tracing at the top 15-20 modules, entrypoints, or workflows. Choose them by public surface area, dependency centrality, and user-visible importance.
 - Produce package/service docs, interface contracts, dependency maps, and a phased documentation backlog.
 - For partial analysis, clearly mark covered and uncovered areas. Avoid pretending the whole repository was fully inspected.
+
+## Large-Repo Timebox
+
+Use this rule when the repository is too large to inspect exhaustively in one pass:
+
+- Inventory broadly before deep-diving.
+- Deep-dive only the highest-value slices selected by entrypoints, dependency hubs, and core workflows.
+- Stop expanding the graph when new files repeat already documented patterns.
+- Put deferred areas in `coverage.md` with the reason they were deferred and the recommended next slice.
+- Never claim full coverage when analysis was sampled or phased.
 
 ## Human-Readable Contract
 
